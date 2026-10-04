@@ -1,13 +1,38 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useEffect } from "react";
+import { flushSync } from "react-dom";
+import { createContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+
+export type RouteEntryIntent = {
+  id: number;
+  pathname: string;
+};
+
+export const RouteEntryIntentContext =
+  createContext<RouteEntryIntent | null>(null);
 
 export function RouteTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const currentPath = useRef(pathname);
+  const nextIntentId = useRef(0);
+  const [entryIntent, setEntryIntent] = useState<RouteEntryIntent | null>(null);
+
+  useLayoutEffect(() => {
+    currentPath.current = pathname;
+  }, [pathname]);
 
   useEffect(() => {
+    function recordDestination(destinationPath: string) {
+      const intent =
+        destinationPath === "/" && currentPath.current !== "/"
+          ? { id: ++nextIntentId.current, pathname: destinationPath }
+          : null;
+
+      flushSync(() => setEntryIntent(intent));
+    }
+
     function preserveOutgoingPage() {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -95,21 +120,29 @@ export function RouteTransition({ children }: { children: ReactNode }) {
         return;
       }
 
+      recordDestination(destination.pathname);
+      preserveOutgoingPage();
+    }
+
+    function handleHistoryNavigation() {
+      recordDestination(window.location.pathname);
       preserveOutgoingPage();
     }
 
     document.addEventListener("click", handleInternalLink, true);
-    window.addEventListener("popstate", preserveOutgoingPage, true);
+    window.addEventListener("popstate", handleHistoryNavigation, true);
 
     return () => {
       document.removeEventListener("click", handleInternalLink, true);
-      window.removeEventListener("popstate", preserveOutgoingPage, true);
+      window.removeEventListener("popstate", handleHistoryNavigation, true);
     };
   }, []);
 
   return (
-    <div className="thu-route-content flex flex-1 flex-col" key={pathname}>
-      {children}
-    </div>
+    <RouteEntryIntentContext.Provider value={entryIntent}>
+      <div className="thu-route-content flex flex-1 flex-col" key={pathname}>
+        {children}
+      </div>
+    </RouteEntryIntentContext.Provider>
   );
 }
