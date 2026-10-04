@@ -227,9 +227,8 @@ Vorgesehene Struktur:
 ```text
 /
  /music
- /music/[song]
  /albums
- /albums/[album]
+/albums/[release]
  /lyrics
  /journal
  /about
@@ -242,6 +241,14 @@ Vorgesehene Struktur:
 Die konkrete Struktur darf während der Entwicklung angepasst werden, wenn sich dadurch eine bessere Architektur ergibt.
 
 Keine unnötigen Seiten nur um der Vollständigkeit willen.
+
+Die Informationsarchitektur trennt musikalischen Einstieg und Archiv:
+
+- `/music` ist die musikalische Experience- und Einstiegsseite, kein vollständiges Songarchiv.
+- `/albums` ist das vollständige Archiv aller veröffentlichten Releases.
+- `/albums/[release]` zeigt die Release-Details einschließlich Tracklist.
+- Ein Song kann aus einer Release-Tracklist ausgewählt werden und später eine eigene Detailansicht erhalten. Der konkrete Pfad wird bei der Umsetzung festgelegt; ein separates Songarchiv ist nicht vorgesehen.
+- Eine spätere Suche oder Filterung des Release-Archivs darf Songs auffindbar machen, ohne ein redundantes Songarchiv einzuführen.
 
 ---
 
@@ -490,16 +497,28 @@ Es soll sich nicht wie ein Standard-Mobile-Menü anfühlen.
 
 ---
 
-# 18. Discography — The Vault
+# 18. Music und Discography — The Vault
 
-Die Discography kann als **"The Vault"** bezeichnet werden.
+## 18.1 Music — musikalischer Einstieg
 
-Sie enthält:
+`/music` führt in die musikalische Welt von The Hollow Union. Die Seite kann später aktuelle oder neueste Releases, ausgewählte Songs oder Releases und einen „Start here“-Bereich enthalten. Weitere musikalische Experience-Elemente sind möglich.
+
+`/music` ist ausdrücklich kein vollständiges Songarchiv. Die konkrete Experience wird in der Home-/Portal- und Discography-Entwicklung ausgestaltet.
+
+## 18.2 Albums — The Vault
+
+`/albums` ist das vollständige Archiv der veröffentlichten Releases, darunter Alben, EPs, Singles und weitere veröffentlichte Release-Typen.
+
+Das Archiv enthält:
 
 * Singles
 * EPs
 * Alben
-* zukünftige Veröffentlichungen
+* weitere veröffentlichte Release-Typen
+
+Jedes Release besitzt eine eigene Detailseite mit seiner Tracklist. Songs werden innerhalb eines Releases ausgewählt; ein einzelner Song kann später zusätzlich eine eigene Detailansicht erhalten.
+
+Die Release-Übersicht soll später sinnvoll durchsuch- oder filterbar sein. Eine Suche kann auch Songs auffindbar machen, ohne ein separates Songarchiv aufzubauen.
 
 Releases sollen visuell prominent dargestellt werden.
 
@@ -539,6 +558,8 @@ Diese Reihenfolge wird in der Datenbank gespeichert.
 ---
 
 # 20. Song Detail
+
+Eine Song-Detailansicht ist einem Release zugeordnet und kann aus dessen Tracklist erreichbar sein. Sie ist kein separates vollständiges Songarchiv.
 
 Eine Song-Seite kann enthalten:
 

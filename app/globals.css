@@ -1,26 +1,143 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  --thu-background-primary: #0a0a0b;
+  --thu-background-secondary: #121214;
+  --thu-text-primary: #f3f4f6;
+  --thu-text-secondary: #9ca3af;
+  --thu-border-color: rgb(255 255 255 / 8%);
+  --thu-overlay-color: rgb(10 10 11 / 84%);
+  --thu-accent-color: #3b82f6;
+  --thu-grain-opacity: 0.03;
+
+  --thu-font-content: var(--font-geist-sans), sans-serif;
+  --thu-font-metadata: var(--font-geist-mono), monospace;
+
+  --thu-motion-ambient: 320ms;
+  --thu-motion-interactive: 220ms;
+  --thu-motion-panel-opacity: 200ms;
+  --thu-motion-panel-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  --thu-motion-easing: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--thu-background-primary);
+  --color-surface: var(--thu-background-secondary);
+  --color-text-primary: var(--thu-text-primary);
+  --color-text-secondary: var(--thu-text-secondary);
+  --color-border: var(--thu-border-color);
+  --color-overlay: var(--thu-overlay-color);
+  --color-accent: var(--thu-accent-color);
+  --font-sans: var(--thu-font-content);
+  --font-mono: var(--thu-font-metadata);
+  --container-content: 80rem;
+  --spacing-page-gutter: clamp(1.25rem, 4vw, 3rem);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  min-height: 100%;
+  background-color: var(--thu-background-primary);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100%;
+  margin: 0;
+  background-color: var(--thu-background-primary);
+  color: var(--thu-text-primary);
+  font-family: var(--thu-font-content);
+}
+
+.thu-route-content {
+  animation: thu-route-arrive 280ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes thu-route-arrive {
+  from {
+    filter: blur(1px);
+    opacity: 0.45;
+    transform: translateX(12px);
+  }
+
+  to {
+    filter: blur(0);
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+body::after {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  opacity: var(--thu-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+}
+
+#mobile-navigation::backdrop {
+  background-color: rgb(10 10 11 / 0);
+  transition: background-color var(--thu-motion-interactive)
+    var(--thu-motion-panel-easing);
+}
+
+.thu-menu-panel {
+  transition-property: opacity, scale;
+  transition-duration:
+    var(--thu-motion-panel-opacity), var(--thu-motion-interactive);
+  transition-timing-function: var(--thu-motion-panel-easing);
+}
+
+#mobile-navigation[open]::backdrop {
+  background-color: rgb(10 10 11 / 90%);
+}
+
+#mobile-navigation[data-closing]::backdrop {
+  background-color: transparent;
+  transition-duration: var(--thu-motion-panel-opacity);
+}
+
+::selection {
+  background-color: var(--thu-accent-color);
+  color: var(--thu-background-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--thu-accent-color);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --thu-motion-ambient: 0ms;
+    --thu-motion-interactive: 120ms;
+    --thu-motion-panel-opacity: 120ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  #mobile-navigation::backdrop {
+    transition-duration: 120ms !important;
+  }
+
+  .thu-menu-panel {
+    scale: 1;
+    transition-property: opacity;
+    transition-duration: 120ms !important;
+  }
+
+  .thu-route-exit,
+  .thu-route-enter,
+  .thu-route-content {
+    animation: none;
+  }
 }

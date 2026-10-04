@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Hollow Union
 
-## Getting Started
+The Hollow Union ist ein eigenständiges Musikprojekt. Diese Next.js-Anwendung bildet seine öffentliche Website und das private Studio in einem gemeinsamen Projekt ab.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 und React 19
+- TypeScript 5
+- Tailwind CSS 4
+- ESLint und Prettier
+
+## Voraussetzungen
+
+- Node.js 20.9 oder neuer
+- npm
+
+## Lokal starten
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Die Entwicklungsseite ist anschließend unter [http://localhost:3000](http://localhost:3000) erreichbar.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Prüfungen
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run format:check
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-## Learn More
+## Projektdokumentation
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Entwicklungsregeln](AGENTS.md)
+- [Website-Spezifikation](docs/THU-WEBSITE-SPEC.md)
+- [Roadmap](docs/THU-WEBSITE-ROADMAP.md)

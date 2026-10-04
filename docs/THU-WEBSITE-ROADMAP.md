@@ -83,20 +83,20 @@ Ziel:
 Die visuellen und technischen Grundlagen schaffen, auf denen später die gesamte Website aufbaut.
 
 Aufgaben
-globale CSS-Struktur
-Farbvariablen
-Typografie
-Abstände
-Border-System
-grundlegende Container
-Breakpoints
-Button-System
-Link-System
-grundlegende UI-Komponenten
-Grain-Layer
-Dark Theme
-grundlegende Motion-Konventionen
-Erste Komponenten
+- [x] Globale CSS-Struktur
+- [x] Farbvariablen für Hintergrund, Text, Border, Overlay, Accent und Grain
+- [x] Typografie mit vorhandener Sans- und Mono-Schrift
+- [x] Abstände und Content-Breite
+- [x] Border-System
+- [x] Grundlegender Container
+- [x] Breakpoints über Tailwind-Standardsystem
+- [x] Button-System
+- [x] Link-System
+- [x] Grundlegende UI-Komponente: Container
+- [x] Grain-Layer
+- [x] Dark Theme
+- [x] Grundlegende Motion-Konventionen und Reduced Motion
+- [x] Erste Komponente: Container
 
 Beispielsweise:
 
@@ -121,26 +121,25 @@ Ziel:
 Die grundlegende Struktur der öffentlichen Website bauen.
 
 Aufgaben
-Root Layout
-globale Navigation
-Mobile Navigation
-Overlay Menu
-Footer
-grundlegende Seitenübergänge
-Responsive Layout
-globale Metadata
-grundlegende Accessibility-Struktur
-Routes
-
-Zunächst:
-
-/
- /music
- /albums
- /journal
- /about
- /media
- /contact
+- [x] Gemeinsames Public-Layout innerhalb der bestehenden Next.js-App
+- [x] Wiederverwendbare Logo-Komponente für Header und Footer
+- [x] Globale Desktop-Navigation
+- [x] Mobile Navigation als tastaturbedienbares Overlay mit Reduced-Motion-Unterstützung
+- [x] Footer mit Imprint, Privacy und dynamischem Copyright
+- [x] Grundlegende Seitenübergänge für öffentliche Inhalte mit Reduced-Motion-Unterstützung
+- [x] Responsive Layout-Grundlage
+- [x] Globale Metadata
+- [x] Grundlegende Accessibility-Struktur
+- [x] Strukturelle Platzhalter-Routes:
+    - [x] /
+    - [x] /music
+    - [x] /albums
+    - [x] /journal
+    - [x] /about
+    - [x] /media
+    - [x] /contact
+    - [x] /imprint
+    - [x] /privacy
 
 Weitere Detailseiten kommen später.
 
@@ -215,18 +214,19 @@ Ziel:
 Die Musik zum zentralen dynamischen Content-System machen.
 
 Aufgaben
-/music
-/music/[song]
-/albums
-/albums/[album]
-Release Cards
-Artwork
-Tracklists
-Release Metadata
-Streaming Links
-Release-spezifische Farben
-Song Metadata
-responsive Discography Layout
+- `/music` als musikalische Experience und Einstieg, nicht als Songarchiv
+- `/albums` als vollständiges Archiv aller veröffentlichten Release-Typen („The Vault“)
+- `/albums/[release]` als Release-Detailseite mit Tracklist
+- Songs sind einem Release zugeordnet; eine Song-Detailansicht kann später aus einer Tracklist erreichbar sein
+- Eine spätere Suche/Filterung kann Releases und Songs auffindbar machen, ohne ein separates Songarchiv
+- Release Cards
+- Artwork
+- Tracklists
+- Release Metadata
+- Streaming Links
+- Release-spezifische Farben
+- Song Metadata
+- Responsive Discography Layout
 Ergebnis
 
 Songs und Releases können über das Studio bzw. die Datenbank verwaltet und öffentlich dargestellt werden.
@@ -699,8 +699,8 @@ Bei abgeschlossenen größeren Phasen jedoch schon.
 Der aktuelle Status wird hier gepflegt.
 
 Phase 0  — Projektgrundlage       ☐
-Phase 1  — Design System          ☐
-Phase 2  — Public Shell           ☐
+Phase 1  — Design System          ☑
+Phase 2  — Public Shell           ☑
 Phase 3  — Home / Portal          ☐
 Phase 4  — Datenbank              ☐
 Phase 5  — Discography            ☐
