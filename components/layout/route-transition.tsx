@@ -2,16 +2,28 @@
 
 import type { ReactNode } from "react";
 import { flushSync } from "react-dom";
-import { createContext, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  createContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { usePathname } from "next/navigation";
 
 export type RouteEntryIntent = {
   id: number;
   pathname: string;
+  expiresAt: number;
+};
+
+type RouteEntryIntentContextValue = {
+  intent: RouteEntryIntent | null;
+  consume: (id: number) => void;
 };
 
 export const RouteEntryIntentContext =
-  createContext<RouteEntryIntent | null>(null);
+  createContext<RouteEntryIntentContextValue | null>(null);
 
 export function RouteTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -20,14 +32,41 @@ export function RouteTransition({ children }: { children: ReactNode }) {
   const [entryIntent, setEntryIntent] = useState<RouteEntryIntent | null>(null);
 
   useLayoutEffect(() => {
+    const previousPath = currentPath.current;
     currentPath.current = pathname;
+    if (previousPath !== pathname && pathname !== "/") {
+      setEntryIntent(null);
+    }
   }, [pathname]);
+
+  useEffect(() => {
+    if (!entryIntent) return;
+
+    const timeout = window.setTimeout(
+      () => {
+        setEntryIntent((current) =>
+          current?.id === entryIntent.id ? null : current,
+        );
+      },
+      Math.max(0, entryIntent.expiresAt - Date.now()),
+    );
+
+    return () => window.clearTimeout(timeout);
+  }, [entryIntent]);
+
+  function consumeEntryIntent(id: number) {
+    setEntryIntent((current) => (current?.id === id ? null : current));
+  }
 
   useEffect(() => {
     function recordDestination(destinationPath: string) {
       const intent =
         destinationPath === "/" && currentPath.current !== "/"
-          ? { id: ++nextIntentId.current, pathname: destinationPath }
+          ? {
+              id: ++nextIntentId.current,
+              pathname: destinationPath,
+              expiresAt: Date.now() + 10_000,
+            }
           : null;
 
       flushSync(() => setEntryIntent(intent));
@@ -139,8 +178,14 @@ export function RouteTransition({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <RouteEntryIntentContext.Provider value={entryIntent}>
-      <div className="thu-route-content flex flex-1 flex-col" key={pathname}>
+    <RouteEntryIntentContext.Provider
+      value={{ intent: entryIntent, consume: consumeEntryIntent }}
+    >
+      <div
+        className="thu-route-content flex flex-1 flex-col"
+        data-route={pathname}
+        key={pathname}
+      >
         {children}
       </div>
     </RouteEntryIntentContext.Provider>

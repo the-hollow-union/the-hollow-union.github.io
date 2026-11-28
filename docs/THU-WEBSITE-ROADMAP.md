@@ -28,23 +28,23 @@ Das Projekt wird von innen nach außen aufgebaut:
 
 text
 Foundation
-    ↓
+↓
 Design System
-    ↓
+↓
 Public Shell
-    ↓
+↓
 Content & Database
-    ↓
+↓
 Discography
-    ↓
+↓
 Publishing
-    ↓
+↓
 Studio
-    ↓
+↓
 Journal / Contact / Media
-    ↓
+↓
 Advanced Experiences
-    ↓
+↓
 Polish
 
 Dabei gilt:
@@ -53,13 +53,13 @@ Jede Phase soll möglichst einen funktionierenden Zustand hinterlassen.
 
 Keine riesigen Änderungen über das gesamte Projekt hinweg, wenn sie nicht notwendig sind.
 
-
 ## Phase 0 — Projektgrundlage
 
 Ziel:
 Eine saubere technische Basis schaffen.
 
 Aufgaben
+
 - Next.js-Projekt initialisieren
 - TypeScript konfigurieren
 - Tailwind CSS einrichten
@@ -76,13 +76,13 @@ Die Anwendung startet sauber und kann gebaut werden.
 
 Noch keine komplexen Website-Funktionen.
 
-
 ## Phase 1 — Architektur & Design System
 
 Ziel:
 Die visuellen und technischen Grundlagen schaffen, auf denen später die gesamte Website aufbaut.
 
 Aufgaben
+
 - [x] Globale CSS-Struktur
 - [x] Farbvariablen für Hintergrund, Text, Border, Overlay, Accent und Grain
 - [x] Typografie mit vorhandener Sans- und Mono-Schrift
@@ -114,13 +114,13 @@ Es existiert ein kleines, konsistentes THU-Designsystem.
 
 Noch keine vollständige Website.
 
-
 ## Phase 2 — Public Website Shell
 
 Ziel:
 Die grundlegende Struktur der öffentlichen Website bauen.
 
 Aufgaben
+
 - [x] Gemeinsames Public-Layout innerhalb der bestehenden Next.js-App
 - [x] Wiederverwendbare Logo-Komponente für Header und Footer
 - [x] Globale Desktop-Navigation
@@ -131,22 +131,21 @@ Aufgaben
 - [x] Globale Metadata
 - [x] Grundlegende Accessibility-Struktur
 - [x] Strukturelle Platzhalter-Routes:
-    - [x] /
-    - [x] /music
-    - [x] /albums
-    - [x] /journal
-    - [x] /about
-    - [x] /media
-    - [x] /contact
-    - [x] /imprint
-    - [x] /privacy
+  - [x] /
+  - [x] /music
+  - [x] /albums
+  - [x] /journal
+  - [x] /about
+  - [x] /media
+  - [x] /contact
+  - [x] /imprint
+  - [x] /privacy
 
 Weitere Detailseiten kommen später.
 
 Ergebnis
 
 Alle Hauptbereiche sind erreichbar und besitzen eine gemeinsame visuelle Sprache.
-
 
 ## Phase 3 — Home / Portal
 
@@ -160,6 +159,64 @@ zentrale visuelle Interaktion
 erste atmosphärische Motion
 Journal-/Transmission-Bereich
 responsive Verhalten
+
+### Phase 3.1 — Home Structure + Portal
+
+- [x] Homepage mit Portal, Current / Relevant Release, Featured Music, Latest Transmission und reduziertem Abschluss
+- [x] Datenfreie, neutrale Zustände ohne erfundene Releases, Songs oder Journal-Beiträge
+- [x] Direktaufruf-Intro mit einmaligem, flüchtigem Marker für interne Home-Navigation
+- [x] Skip, Fokusführung, Tastaturbedienung und Reduced-Motion-Unterstützung
+- [x] Responsive Prüfung, Lint, TypeScript, Format und Production Build
+
+Ergebnis
+
+Phase 3.1 ist abgeschlossen. Phase 3 bleibt für mögliche spätere Portal-Arbeit offen.
+
+### Phase 3.2 — THU Visual Language
+
+Ziel:
+Eine gemeinsame, wiedererkennbare visuelle Sprache für die öffentlichen Bereiche definieren und in der bestehenden Designbasis konsolidieren.
+
+Aufgaben
+
+- [x] Rollen für dunkle Grundflächen, sekundäre Flächen, Linien, Textstufen, Metadaten und Akzente festlegen
+- [x] Bestehende Farb-Tokens verwenden; THU-Violett bleibt Markenakzent, zugängliche helle Variante dient kleinen Interaktions- und Fokustexten
+- [x] Geist Sans als primäre Inhalts- und Überschriftenschrift, Geist Mono gezielt für Metadaten einsetzen
+- [x] Route-Rollen für Home, Music, The Vault, Journal, About, Media, Contact und Rechtsseiten abstimmen
+- [x] Logo-Einsatz und The-Vault-Benennung konsistent halten
+- [x] Regeln für echte Artworks, Beschnitt, Kontrast und Alt-Texte festhalten
+- [x] Intro aus Phase 3.1 und bestehende Motion-Dramaturgie unverändert erhalten
+- [x] Format-Check, Lint, TypeScript, Production Build und gezielte Desktop-/Mobile-Browserprüfung
+
+Ergebnis
+
+Phase 3.2 ist abgeschlossen. Die öffentliche Website besitzt eine konsistente visuelle Grundlage, ohne zusätzliche Release-Themes oder neue Motion-Systeme.
+
+### Phase 3.3 — Signature Motion
+
+Ziel:
+Wenige, bewusst gewählte zusätzliche Signature-Interaktionen ergänzen.
+
+Abgrenzung
+
+Keine permanenten Glitches oder Effekte ohne funktionalen beziehungsweise dramaturgischen Zweck. Das Intro aus Phase 3.1 bleibt bestehen.
+
+### Phase 3.4 — Responsive, Accessibility & Polish
+
+Ziel:
+Die fertigen öffentlichen Bereiche systematisch über Viewports und Bedienarten hinweg prüfen und verfeinern.
+
+Prüfen
+Desktop, Tablet und Mobile
+Keyboard und Touch
+Kontrast und Fokus
+Screenreader und semantische Hierarchie
+Reduced Motion
+Textumbruch und Überlauf
+Performance und visuelle Konsistenz
+
+Grundlegende Accessibility bleibt bereits in allen früheren Phasen verpflichtend.
+
 Wichtig
 
 In dieser Phase noch nicht sämtliche spektakulären Effekte implementieren.
@@ -171,7 +228,6 @@ Danach werden gezielt Signature-Interaktionen ergänzt.
 Ergebnis
 
 Die Startseite fühlt sich eindeutig nach The Hollow Union an.
-
 
 ## Phase 4 — Datenbank & Content Model
 
@@ -207,13 +263,13 @@ Ergebnis
 
 Die Website kann Content aus einer echten Datenquelle beziehen.
 
-
 ## Phase 5 — Discography / The Vault
 
 Ziel:
 Die Musik zum zentralen dynamischen Content-System machen.
 
 Aufgaben
+
 - `/music` als musikalische Experience und Einstieg, nicht als Songarchiv
 - `/albums` als vollständiges Archiv aller veröffentlichten Release-Typen („The Vault“)
 - `/albums/[release]` als Release-Detailseite mit Tracklist
@@ -227,10 +283,9 @@ Aufgaben
 - Release-spezifische Farben
 - Song Metadata
 - Responsive Discography Layout
-Ergebnis
+  Ergebnis
 
 Songs und Releases können über das Studio bzw. die Datenbank verwaltet und öffentlich dargestellt werden.
-
 
 ## Phase 6 — Publishing System
 
@@ -256,7 +311,6 @@ Ergebnis
 
 Ein Release kann vorbereitet und für einen exakten Zeitpunkt geplant werden.
 
-
 ## Phase 7 — Studio Foundation
 
 Ziel:
@@ -276,7 +330,6 @@ Empty States
 Ergebnis
 
 Ein sicherer privater Bereich existiert.
-
 
 ## Phase 8 — Studio: Songs & Releases
 
@@ -306,7 +359,6 @@ Ergebnis
 
 Die Discography kann ohne direkte Datenbankbearbeitung gepflegt werden.
 
-
 ## Phase 9 — Journal
 
 Ziel:
@@ -326,7 +378,6 @@ Ergebnis
 
 Transmission Logs können vollständig über das Studio veröffentlicht werden.
 
-
 ## Phase 10 — Announcements
 
 Ziel:
@@ -344,7 +395,6 @@ Newsletter
 Zunächst nur Content- und Versandlogik vorbereiten.
 
 Kein automatischer Versand beim bloßen Speichern.
-
 
 ## Phase 11 — Contact
 
@@ -364,7 +414,6 @@ Ergebnis
 
 Kontaktanfragen können sicher empfangen und im Studio verwaltet werden.
 
-
 ## Phase 12 — Media Manager
 
 Ziel:
@@ -382,7 +431,6 @@ Wichtig
 Der Media Manager ist kein allgemeines Dateiarchiv.
 
 Keine DAW-Projekte oder riesigen Produktionsdateien hochladen.
-
 
 ## Phase 13 — Lyrics
 
@@ -408,7 +456,6 @@ Immersive Lyrics Experience
 
 Der immersive Modus darf erst gebaut werden, wenn die normale Darstellung vollständig funktioniert.
 
-
 ## Phase 14 — Advanced Visuals
 
 Ziel:
@@ -433,7 +480,6 @@ Erst muss die Website funktionieren.
 
 Dann darf sie anfangen, verrückt zu werden.
 
-
 ## Phase 15 — Feature Flags & Experimente
 
 Ziel:
@@ -456,7 +502,6 @@ newJournalLayout
 
 Features können zunächst deaktiviert bleiben.
 
-
 ## Phase 16 — Accessibility Pass
 
 Ziel:
@@ -477,7 +522,6 @@ Navigation ohne Hover
 Ergebnis
 
 Die Website bleibt auch ohne visuelle Effekte vollständig nutzbar.
-
 
 ## Phase 17 — Performance Pass
 
@@ -501,7 +545,6 @@ Nicht blind optimieren.
 
 Zuerst messen, dann optimieren.
 
-
 ## Phase 18 — SEO & Sharing
 
 Ziel:
@@ -518,7 +561,6 @@ Robots
 saubere Slugs
 
 Songs, Releases und Journal Entries sollen direkt teilbar sein.
-
 
 ## Phase 19 — Security Pass
 
@@ -541,7 +583,6 @@ Studio-Routen
 Besonders wichtig:
 
 Private Studio-Daten dürfen niemals durch öffentliche Endpoints abrufbar sein.
-
 
 ## Phase 20 — Final Polish
 
@@ -596,7 +637,6 @@ Ergebnis
 
 Die Website ist bereit für den ersten öffentlichen Launch.
 
-
 ## 25. Nach dem Launch
 
 Nach dem Launch wird nicht sofort alles umgebaut.
@@ -624,33 +664,30 @@ experimentelle visuelle Features
 
 Diese sind nicht Bestandteil des initialen Launch-Scope, solange sie nicht ausdrücklich benötigt werden.
 
-
-
 ## 26. Prioritäten
 
 Wenn mehrere Aufgaben gleichzeitig möglich wären, gilt folgende Priorität:
 
 1. Funktionalität
-Die Website muss funktionieren.
+   Die Website muss funktionieren.
 
 2. Datenintegrität
-Content muss korrekt und sicher gespeichert werden.
+   Content muss korrekt und sicher gespeichert werden.
 
 3. Sicherheit
-Private Daten müssen geschützt sein.
+   Private Daten müssen geschützt sein.
 
 4. Accessibility
-Die Website muss benutzbar bleiben.
+   Die Website muss benutzbar bleiben.
 
 5. Performance
-Die Website muss schnell und effizient sein.
+   Die Website muss schnell und effizient sein.
 
 6. Design
-Die Website muss wie The Hollow Union aussehen.
+   Die Website muss wie The Hollow Union aussehen.
 
 7. Advanced Effects
-Erst danach kommen zusätzliche visuelle Experimente.
-
+   Erst danach kommen zusätzliche visuelle Experimente.
 
 ## 27. Was nicht vorgezogen werden soll
 
@@ -670,7 +707,6 @@ Erst die Basis.
 Dann die Identität.
 
 Dann die Magie.
-
 
 ## 28. Definition of Done
 
@@ -692,36 +728,36 @@ Nicht jede Frage muss bei jeder kleinen Änderung vollständig neu geprüft werd
 
 Bei abgeschlossenen größeren Phasen jedoch schon.
 
-
-
 ## 29. Aktueller Entwicklungsstatus
 
 Der aktuelle Status wird hier gepflegt.
 
-Phase 0  — Projektgrundlage       ☐
-Phase 1  — Design System          ☑
-Phase 2  — Public Shell           ☑
-Phase 3  — Home / Portal          ☐
-Phase 4  — Datenbank              ☐
-Phase 5  — Discography            ☐
-Phase 6  — Publishing             ☐
-Phase 7  — Studio Foundation      ☐
-Phase 8  — Studio Content         ☐
-Phase 9  — Journal                ☐
-Phase 10 — Announcements          ☐
-Phase 11 — Contact                ☐
-Phase 12 — Media                  ☐
-Phase 13 — Lyrics                 ☐
-Phase 14 — Advanced Visuals       ☐
-Phase 15 — Feature Flags          ☐
-Phase 16 — Accessibility          ☐
-Phase 17 — Performance            ☐
-Phase 18 — SEO / Sharing          ☐
-Phase 19 — Security               ☐
-Phase 20 — Final Polish           ☐
-Phase 21 — Launch                 ☐
-
-
+Phase 0 — Projektgrundlage ☐
+Phase 1 — Design System ☑
+Phase 2 — Public Shell ☑
+Phase 3 — Home / Portal ☐
+Phase 3.1 — Home Structure + Portal ☑
+Phase 3.2 — THU Visual Language ☑
+Phase 3.3 — Signature Motion ☐
+Phase 3.4 — Responsive / A11y / Polish ☐
+Phase 4 — Datenbank ☐
+Phase 5 — Discography ☐
+Phase 6 — Publishing ☐
+Phase 7 — Studio Foundation ☐
+Phase 8 — Studio Content ☐
+Phase 9 — Journal ☐
+Phase 10 — Announcements ☐
+Phase 11 — Contact ☐
+Phase 12 — Media ☐
+Phase 13 — Lyrics ☐
+Phase 14 — Advanced Visuals ☐
+Phase 15 — Feature Flags ☐
+Phase 16 — Accessibility ☐
+Phase 17 — Performance ☐
+Phase 18 — SEO / Sharing ☐
+Phase 19 — Security ☐
+Phase 20 — Final Polish ☐
+Phase 21 — Launch ☐
 
 ## 30. Wichtigste Entwicklungsregel
 
@@ -732,15 +768,15 @@ Jede Phase soll einen klaren Zweck haben.
 Die Website soll Schritt für Schritt wachsen:
 
 funktional
-    ↓
+↓
 konsistent
-    ↓
+↓
 dynamisch
-    ↓
+↓
 persönlich
-    ↓
+↓
 immersiv
-    ↓
+↓
 fertig
 
 Das Ziel ist nicht, möglichst schnell möglichst viel Code zu produzieren.

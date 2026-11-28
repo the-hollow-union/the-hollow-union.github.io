@@ -1,6 +1,6 @@
 export const publicNavigation = [
   { href: "/music", label: "Music" },
-  { href: "/albums", label: "Albums" },
+  { href: "/albums", label: "The Vault" },
   { href: "/journal", label: "Journal" },
   { href: "/about", label: "About" },
   { href: "/media", label: "Media" },

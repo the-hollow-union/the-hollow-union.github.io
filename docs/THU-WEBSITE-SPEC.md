@@ -113,19 +113,19 @@ The Hollow Union
     ├── Media
     ├── Messages
     └── Settings
-````
+```
 
 Es sollen **nicht zwei getrennte Websites** entstehen.
 
 Public Site und Studio teilen:
 
-* Datenbank
-* Komponenten
-* Designsystem
-* Typen
-* Authentifizierung
-* Content-Modelle
-* Business Logic
+- Datenbank
+- Komponenten
+- Designsystem
+- Typen
+- Authentifizierung
+- Content-Modelle
+- Business Logic
 
 ---
 
@@ -135,17 +135,17 @@ Die konkrete Version soll bei Projektinitialisierung auf den jeweils aktuellen s
 
 Vorgesehener Stack:
 
-* Next.js
-* React
-* TypeScript
-* Tailwind CSS
-* Motion
-* PostgreSQL
-* Supabase
-* Prisma
-* Authentifizierung
-* Vercel
-* GitHub
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Motion
+- PostgreSQL
+- Supabase
+- Prisma
+- Authentifizierung
+- Vercel
+- GitHub
 
 Technologien sollen nicht nur deshalb eingesetzt werden, weil sie verfügbar sind.
 
@@ -161,15 +161,15 @@ Es gibt zwei unterschiedliche Arten von Content.
 
 Notion bleibt der Ort für:
 
-* Songideen
-* unfertige Lyrics
-* Konzepte
-* Gedanken
-* Produktionsnotizen
-* Moodboards
-* persönliche Notizen
-* unfertige Ideen
-* Experimente
+- Songideen
+- unfertige Lyrics
+- Konzepte
+- Gedanken
+- Produktionsnotizen
+- Moodboards
+- persönliche Notizen
+- unfertige Ideen
+- Experimente
 
 Notion ist **nicht** Teil des öffentlichen Website-CMS.
 
@@ -183,15 +183,15 @@ Die Datenbank enthält ausschließlich Informationen, die für die Website bezie
 
 Dazu gehören beispielsweise:
 
-* Songs
-* Releases
-* Tracklists
-* Journal Entries
-* Announcements
-* Media Assets
-* Kontaktanfragen
-* Veröffentlichungszeitpunkte
-* öffentliche Metadaten
+- Songs
+- Releases
+- Tracklists
+- Journal Entries
+- Announcements
+- Media Assets
+- Kontaktanfragen
+- Veröffentlichungszeitpunkte
+- öffentliche Metadaten
 
 Das Studio ist die zentrale Verwaltungsoberfläche für diesen Content.
 
@@ -209,10 +209,10 @@ Beispiel:
 
 Ein Songtitel darf nicht gleichzeitig
 
-* in einer React-Datei,
-* in einer JSON-Datei,
-* in einer Markdown-Datei
-* und in der Datenbank
+- in einer React-Datei,
+- in einer JSON-Datei,
+- in einer Markdown-Datei
+- und in der Datenbank
 
 manuell gepflegt werden.
 
@@ -250,6 +250,19 @@ Die Informationsarchitektur trennt musikalischen Einstieg und Archiv:
 - Ein Song kann aus einer Release-Tracklist ausgewählt werden und später eine eigene Detailansicht erhalten. Der konkrete Pfad wird bei der Umsetzung festgelegt; ein separates Songarchiv ist nicht vorgesehen.
 - Eine spätere Suche oder Filterung des Release-Archivs darf Songs auffindbar machen, ohne ein redundantes Songarchiv einzuführen.
 
+Visuelle Rollen der öffentlichen Routes:
+
+- `/` ist Portal und Einstieg in die Welt von The Hollow Union.
+- `/music` ist der kuratierte musikalische Einstieg, kein vollständiges Archiv.
+- `/albums` ist **The Vault**, das spätere Release-Archiv mit Artwork-Fokus.
+- `/journal` ist editorial und textorientiert.
+- `/about` ist ruhig-editorial und erklärt das Projekt, ohne es zu übererklären.
+- `/media` ist bildorientiert, sobald echtes freigegebenes Material vorhanden ist.
+- `/contact` ist funktional und klar.
+- `/imprint` und `/privacy` sind sachlich, gut lesbar und funktional.
+
+Diese Rollen teilen Typografie, Abstände, Linien und Interaktionsregeln, verlangen aber keine identischen Seitenlayouts.
+
 ---
 
 # 9. Home
@@ -270,13 +283,13 @@ Stattdessen soll sie sich wie ein **Portal in die Welt von THU** anfühlen.
 
 Mögliche Elemente:
 
-* zentrale visuelle Fläche
-* interaktives Signal
-* subtile Bewegung
-* aktuelle Veröffentlichung
-* kurze Journal-/Transmission-Elemente
-* optionaler Countdown
-* dezente Navigation
+- zentrale visuelle Fläche
+- interaktives Signal
+- subtile Bewegung
+- aktuelle Veröffentlichung
+- kurze Journal-/Transmission-Elemente
+- optionaler Countdown
+- dezente Navigation
 
 Die Startseite darf ungewöhnlich sein.
 
@@ -296,23 +309,23 @@ Die Website soll dunkel, atmosphärisch und modern wirken.
 
 Aber nicht:
 
-* generisches Cyberpunk
-* übertriebener Glitch-Look
-* "Hacker-Website"
-* reine Tech-Ästhetik
-* künstlich düster
+- generisches Cyberpunk
+- übertriebener Glitch-Look
+- "Hacker-Website"
+- reine Tech-Ästhetik
+- künstlich düster
 
 Die visuelle Sprache soll eher an eine Mischung aus:
 
-* analogem Material
-* digitaler Oberfläche
-* Musiksoftware
-* Fotografien
-* Papier
-* Signalstörungen
-* Dunkelheit
-* Licht
-* Texturen
+- analogem Material
+- digitaler Oberfläche
+- Musiksoftware
+- Fotografien
+- Papier
+- Signalstörungen
+- Dunkelheit
+- Licht
+- Texturen
 
 erinnern.
 
@@ -331,18 +344,19 @@ Default-Farben:
 --text-primary: #f3f4f6;
 --text-secondary: #9ca3af;
 
---accent-color: #3b82f6;
+--accent-color: #4f1196;
+--accent-interactive: #a78bfa;
 
 --grain-opacity: 0.03;
 ```
 
-Diese Werte sind Ausgangspunkte und dürfen während der visuellen Entwicklung angepasst werden.
+Die dunkle Basis und neutralen Textfarben bleiben die globale Grundwelt. `#4F1196` ist der bevorzugte THU-Markenakzent für gezielte Flächen, Signale und dekorative Akzente; er ist kein kleiner Text- oder Fokusfarbton auf Schwarz. Für kleine interaktive Texte und Fokusindikatoren wird die kontrastreiche hellere Variante `#A78BFA` verwendet. `#3B82F6` und `#22D3EE` bleiben verfügbare Farben für passende elektronische Musik- und Visual-Kontexte, sind aber keine globalen Themes.
 
 ---
 
 # 12. Release-spezifische Farben
 
-Singles und Alben dürfen eigene Akzentfarben besitzen.
+Singles und Alben dürfen später eigene, vom Künstler festgelegte Akzentfarben besitzen.
 
 Beispielsweise:
 
@@ -360,11 +374,11 @@ Release C
 → entsättigtes Grün
 ```
 
-Diese Farben sollen **artist-controlled** sein.
+Diese Farben sollen **artist-controlled** sein und innerhalb des jeweiligen Releases bleiben. Der globale THU-Akzent ist neutraler Fallback; ein Release färbt nicht automatisch das globale UI um.
 
 Die Website soll nicht automatisch eine beliebige Farbe aus einem Cover ziehen und diese ungefragt als Theme verwenden.
 
-Automatische Farbanalyse kann später als Hilfsfunktion verwendet werden, aber die finale Entscheidung liegt beim Künstler.
+Automatische Farbanalyse kann später als Hilfsfunktion verwendet werden, aber die finale Entscheidung liegt beim Künstler. Cover-Farben dürfen nicht ungeprüft automatisch als Theme übernommen werden.
 
 ---
 
@@ -382,13 +396,13 @@ Eine moderne, gut lesbare Sans-Serif.
 
 Monospace kann gezielt eingesetzt werden für:
 
-* BPM
-* Key
-* Datum
-* Status
-* technische Informationen
-* kleine Labels
-* Navigationselemente
+- BPM
+- Key
+- Datum
+- Status
+- technische Informationen
+- kleine Labels
+- Navigationselemente
 
 ### Lyrics
 
@@ -398,6 +412,8 @@ Courier New oder eine ähnliche Schreibmaschinenästhetik kann gezielt eingesetz
 
 Monospace darf nicht zum Selbstzweck werden.
 
+Geist Sans bleibt die primäre Schrift für Überschriften und lesbare Inhalte. Geist Mono wird gezielt für Metadaten, technische Kennzeichnungen und ausgewählte Navigation verwendet. Kleine Versalien sollen nicht den Großteil der Oberfläche prägen.
+
 ---
 
 # 14. Grain / Textur
@@ -406,9 +422,9 @@ Eine sehr subtile globale Körnung darf als wiederkehrendes visuelles Element ve
 
 Sie soll:
 
-* Tiefe erzeugen
-* digitale Perfektion brechen
-* die analoge Seite der Ästhetik unterstützen
+- Tiefe erzeugen
+- digitale Perfektion brechen
+- die analoge Seite der Ästhetik unterstützen
 
 Sie darf niemals die Lesbarkeit beeinträchtigen.
 
@@ -424,10 +440,10 @@ Sie soll aber eine Hierarchie besitzen.
 
 Sehr subtile permanente Effekte:
 
-* Grain
-* leichte Bewegungen
-* minimale Hintergrundveränderungen
-* Signalbewegungen
+- Grain
+- leichte Bewegungen
+- minimale Hintergrundveränderungen
+- Signalbewegungen
 
 Diese Effekte sollen kaum bewusst wahrgenommen werden.
 
@@ -437,12 +453,12 @@ Diese Effekte sollen kaum bewusst wahrgenommen werden.
 
 Reaktionen auf Benutzerinteraktion:
 
-* Artwork Hover
-* Navigation
-* Buttons
-* kleine Verzerrungen
-* Signal-/Waveform-Reaktionen
-* Seitenübergänge
+- Artwork Hover
+- Navigation
+- Buttons
+- kleine Verzerrungen
+- Signal-/Waveform-Reaktionen
+- Seitenübergänge
 
 ---
 
@@ -452,11 +468,11 @@ Stärkere Effekte werden nur an ausgewählten Stellen verwendet.
 
 Beispiele:
 
-* Opening / Portal
-* Release Transition
-* immersive Lyrics
-* besondere Announcements
-* spezielle Home-Interaktionen
+- Opening / Portal
+- Release Transition
+- immersive Lyrics
+- besondere Announcements
+- spezielle Home-Interaktionen
 
 Diese Momente sollen bewusst besonders wirken.
 
@@ -486,12 +502,12 @@ Das Hauptmenü darf als Fullscreen-Overlay erscheinen.
 
 Mögliche Eigenschaften:
 
-* große Typografie
-* viel negativer Raum
-* subtile Bewegungen
-* kleine Verzerrungen
-* Hover-Interaktionen
-* visuelle Verbindung zur Musik
+- große Typografie
+- viel negativer Raum
+- subtile Bewegungen
+- kleine Verzerrungen
+- Hover-Interaktionen
+- visuelle Verbindung zur Musik
 
 Es soll sich nicht wie ein Standard-Mobile-Menü anfühlen.
 
@@ -511,10 +527,10 @@ Es soll sich nicht wie ein Standard-Mobile-Menü anfühlen.
 
 Das Archiv enthält:
 
-* Singles
-* EPs
-* Alben
-* weitere veröffentlichte Release-Typen
+- Singles
+- EPs
+- Alben
+- weitere veröffentlichte Release-Typen
 
 Jedes Release besitzt eine eigene Detailseite mit seiner Tracklist. Songs werden innerhalb eines Releases ausgewählt; ein einzelner Song kann später zusätzlich eine eigene Detailansicht erhalten.
 
@@ -524,12 +540,14 @@ Releases sollen visuell prominent dargestellt werden.
 
 Artwork ist ein zentraler Bestandteil.
 
+Artwork und Fotos müssen aus tatsächlichem, freigegebenem Material stammen. Beschnitt und Kontrast sind für den jeweiligen Einsatz zu prüfen; Alt-Texte beschreiben den relevanten Bildinhalt. Text wird nicht ohne ausreichende Kontrastfläche über Bildmaterial gelegt. Leere Zustände verwenden keine erfundenen Cover, Fotos oder Release-Inhalte.
+
 Die Discography darf mit:
 
-* Überlappungen
-* ungewöhnlichen Grids
-* kontrollierter Verzerrung
-* Release-spezifischen Farben
+- Überlappungen
+- ungewöhnlichen Grids
+- kontrollierter Verzerrung
+- Release-spezifischen Farben
 
 arbeiten.
 
@@ -541,15 +559,15 @@ Die Funktionalität muss trotzdem klar bleiben.
 
 Eine Release-Seite enthält beispielsweise:
 
-* Cover
-* Titel
-* Release Date
-* Release Type
-* Beschreibung
-* Tracklist
-* Streaming Links
-* Credits
-* optionale Zusatzinformationen
+- Cover
+- Titel
+- Release Date
+- Release Type
+- Beschreibung
+- Tracklist
+- Streaming Links
+- Credits
+- optionale Zusatzinformationen
 
 Die Tracklist besitzt eine definierte Reihenfolge.
 
@@ -563,18 +581,18 @@ Eine Song-Detailansicht ist einem Release zugeordnet und kann aus dessen Trackli
 
 Eine Song-Seite kann enthalten:
 
-* Artwork
-* Titel
-* Release
-* Release Date
-* BPM
-* Key
-* Genre / Era
-* Vocal Atmosphere
-* Streaming Links
-* Credits
-* Lyrics
-* zusätzliche Notes
+- Artwork
+- Titel
+- Release
+- Release Date
+- BPM
+- Key
+- Genre / Era
+- Vocal Atmosphere
+- Streaming Links
+- Credits
+- Lyrics
+- zusätzliche Notes
 
 Nicht jede Information muss öffentlich sichtbar sein.
 
@@ -626,13 +644,13 @@ sondern eine Darstellung, die sich eher wie ein Teil des Songs anfühlt.
 
 Mögliche Elemente:
 
-* große Typografie
-* dunkler Raum
-* dezente Bewegung
-* synchronisierte Animation
-* einzelne Textzeilen
-* kontrollierte Verzerrung
-* optionale Audio-Verbindung
+- große Typografie
+- dunkler Raum
+- dezente Bewegung
+- synchronisierte Animation
+- einzelne Textzeilen
+- kontrollierte Verzerrung
+- optionale Audio-Verbindung
 
 Die Lyrics müssen trotzdem zugänglich und lesbar bleiben.
 
@@ -648,25 +666,25 @@ Es darf als **"Transmission Logs"** bezeichnet werden.
 
 Es kann enthalten:
 
-* Gedanken
-* Entstehungsprozesse
-* kleine Updates
-* Einblicke in Songs
-* Veröffentlichungsinformationen
-* persönliche Beobachtungen
-* kurze Texte
+- Gedanken
+- Entstehungsprozesse
+- kleine Updates
+- Einblicke in Songs
+- Veröffentlichungsinformationen
+- persönliche Beobachtungen
+- kurze Texte
 
 Der Ton darf persönlicher sein als die restliche Website.
 
 Journal Entries besitzen mindestens:
 
-* Titel
-* Slug
-* Datum
-* Inhalt
-* Status
-* optionales Cover
-* optionales Excerpt
+- Titel
+- Slug
+- Datum
+- Inhalt
+- Status
+- optionales Cover
+- optionales Excerpt
 
 ---
 
@@ -678,11 +696,11 @@ Sie soll die Idee hinter The Hollow Union erklären, ohne sie totzuerklären.
 
 Mögliche Inhalte:
 
-* Bedeutung von The Hollow Union
-* musikalische Philosophie
-* Entstehung des Projekts
-* Timeline
-* künstlerische Entwicklung
+- Bedeutung von The Hollow Union
+- musikalische Philosophie
+- Entstehung des Projekts
+- Timeline
+- künstlerische Entwicklung
 
 Die Seite darf editorial gestaltet sein.
 
@@ -694,11 +712,11 @@ Die Kontaktseite soll einfach und direkt sein.
 
 Mögliche Kategorien:
 
-* General
-* Music
-* Collaboration
-* Press
-* Other
+- General
+- Music
+- Collaboration
+- Press
+- Other
 
 Kontaktanfragen werden in der Datenbank gespeichert und können im Studio verwaltet werden.
 
@@ -760,13 +778,13 @@ Es soll genau die Funktionen bereitstellen, die für THU sinnvoll sind.
 
 Das Dashboard kann beispielsweise zeigen:
 
-* aktuelle Veröffentlichungen
-* bevorstehende Releases
-* Drafts
-* geplante Veröffentlichungen
-* neue Kontaktanfragen
-* aktuelle Journal Entries
-* Systemstatus
+- aktuelle Veröffentlichungen
+- bevorstehende Releases
+- Drafts
+- geplante Veröffentlichungen
+- neue Kontaktanfragen
+- aktuelle Journal Entries
+- Systemstatus
 
 Es soll schnell erfassbar sein.
 
@@ -780,46 +798,46 @@ Beispielsweise:
 
 ### Songs
 
-* Titel
-* Slug
-* Status
-* Release
-* BPM
-* Key
-* Lyrics
-* Beschreibung
-* Artwork
-* Streaming Links
-* Credits
-* Vibe-Werte
+- Titel
+- Slug
+- Status
+- Release
+- BPM
+- Key
+- Lyrics
+- Beschreibung
+- Artwork
+- Streaming Links
+- Credits
+- Vibe-Werte
 
 ### Releases
 
-* Titel
-* Typ
-* Artwork
-* Release Date
-* Tracklist
-* Beschreibung
-* Links
+- Titel
+- Typ
+- Artwork
+- Release Date
+- Tracklist
+- Beschreibung
+- Links
 
 ### Journal
 
-* Titel
-* Slug
-* Content
-* Excerpt
-* Cover
-* Veröffentlichungsdatum
-* Status
+- Titel
+- Slug
+- Content
+- Excerpt
+- Cover
+- Veröffentlichungsdatum
+- Status
 
 ### Announcements
 
-* Titel
-* Content
-* Veröffentlichungsdatum
-* optional Newsletter
-* Status
+- Titel
+- Content
+- Veröffentlichungsdatum
+- optional Newsletter
+- Status
 
 ---
 
@@ -862,11 +880,11 @@ als Sicherheitsmechanismus.
 
 Stattdessen:
 
-* echte Authentifizierung
-* serverseitige Autorisierung
-* geschützte Daten
-* geschützte API-/Server-Actions
-* keine privaten Daten im Client
+- echte Authentifizierung
+- serverseitige Autorisierung
+- geschützte Daten
+- geschützte API-/Server-Actions
+- keine privaten Daten im Client
 
 Nicht authentifizierte Benutzer dürfen keine privaten Studio-Daten abrufen.
 
@@ -878,12 +896,12 @@ Nicht alles, was intern existiert, gehört auf die Website.
 
 Insbesondere:
 
-* unfertige Songs
-* private Notizen
-* interne Gedanken
-* unveröffentlichte Lyrics
-* Produktionsnotizen
-* persönliche Informationen
+- unfertige Songs
+- private Notizen
+- interne Gedanken
+- unveröffentlichte Lyrics
+- Produktionsnotizen
+- persönliche Informationen
 
 dürfen niemals versehentlich über öffentliche APIs, Server Components oder Client Bundles zugänglich werden.
 
@@ -897,21 +915,21 @@ Das Studio kann einen Media Manager besitzen.
 
 Er verwaltet beispielsweise:
 
-* Cover
-* Fotos
-* Website-Grafiken
-* Logos
-* Social Assets
-* Journal-Bilder
+- Cover
+- Fotos
+- Website-Grafiken
+- Logos
+- Social Assets
+- Journal-Bilder
 
 Der Media Manager ist **kein Ersatz für ein DAW-/Projektarchiv**.
 
 Große Rohdateien wie:
 
-* DAW-Projekte
-* Multitracks
-* große Sample-Libraries
-* Backups
+- DAW-Projekte
+- Multitracks
+- große Sample-Libraries
+- Backups
 
 gehören nicht in das Website-CMS.
 
@@ -965,9 +983,9 @@ Die Website muss von Anfang an für verschiedene Bildschirmgrößen entwickelt w
 
 Priorität:
 
-* Desktop
-* Tablet
-* Mobile
+- Desktop
+- Tablet
+- Mobile
 
 Aber:
 
@@ -985,15 +1003,15 @@ Accessibility ist Bestandteil des Designs und kein späteres Add-on.
 
 Die Website muss unter anderem berücksichtigen:
 
-* semantisches HTML
-* Keyboard Navigation
-* sichtbare Focus States
-* ausreichender Kontrast
-* sinnvolle Überschriftenhierarchie
-* Screenreader-Unterstützung
-* `prefers-reduced-motion`
-* verständliche Formulare
-* alternative Texte für relevante Bilder
+- semantisches HTML
+- Keyboard Navigation
+- sichtbare Focus States
+- ausreichender Kontrast
+- sinnvolle Überschriftenhierarchie
+- Screenreader-Unterstützung
+- `prefers-reduced-motion`
+- verständliche Formulare
+- alternative Texte für relevante Bilder
 
 Starke Animationen müssen bei reduziertem Bewegungsmodus entsprechend abgeschwächt oder deaktiviert werden.
 
@@ -1005,13 +1023,13 @@ Performance ist wichtig.
 
 Die Website soll:
 
-* möglichst wenig unnötiges JavaScript laden
-* Server Components nutzen, wo sinnvoll
-* Bilder optimieren
-* Lazy Loading verwenden, wo sinnvoll
-* Animationen effizient umsetzen
-* unnötige Libraries vermeiden
-* große Assets nicht unnötig laden
+- möglichst wenig unnötiges JavaScript laden
+- Server Components nutzen, wo sinnvoll
+- Bilder optimieren
+- Lazy Loading verwenden, wo sinnvoll
+- Animationen effizient umsetzen
+- unnötige Libraries vermeiden
+- große Assets nicht unnötig laden
 
 Visuelle Komplexität darf nicht automatisch technische Ineffizienz bedeuten.
 
@@ -1023,12 +1041,12 @@ Jede öffentliche Seite soll sinnvolle Metadata besitzen.
 
 Dazu gehören unter anderem:
 
-* Title
-* Description
-* Canonical URL
-* Open Graph
-* Social Preview
-* passende strukturierte Metadaten, wenn sinnvoll
+- Title
+- Description
+- Canonical URL
+- Open Graph
+- Social Preview
+- passende strukturierte Metadaten, wenn sinnvoll
 
 Songs, Releases und Journal Entries sollen sauber über ihre individuellen URLs teilbar sein.
 
@@ -1040,9 +1058,9 @@ Analytics dürfen verwendet werden, wenn sie einen konkreten Nutzen haben.
 
 Sie sollen:
 
-* möglichst datensparsam
-* transparent
-* privacy-conscious
+- möglichst datensparsam
+- transparent
+- privacy-conscious
 
 umgesetzt werden.
 
@@ -1085,13 +1103,13 @@ TypeScript soll möglichst streng verwendet werden.
 
 Grundregeln:
 
-* keine unnötigen `any`
-* klare Typen
-* kleine, verständliche Komponenten
-* Server/Client-Grenzen bewusst setzen
-* keine Secrets im Client
-* keine unnötigen Abhängigkeiten
-* keine duplizierte Business Logic
+- keine unnötigen `any`
+- klare Typen
+- kleine, verständliche Komponenten
+- Server/Client-Grenzen bewusst setzen
+- keine Secrets im Client
+- keine unnötigen Abhängigkeiten
+- keine duplizierte Business Logic
 
 Code soll verständlich bleiben.
 
@@ -1170,13 +1188,13 @@ Vor größeren Änderungen soll sie die relevante Spezifikation berücksichtigen
 
 Sie soll:
 
-* bestehende Architektur respektieren
-* bestehende Komponenten wiederverwenden
-* nicht ohne Grund neue Libraries hinzufügen
-* keine Features erfinden
-* keine privaten Daten öffentlich machen
-* keine Architektur ohne Grund neu schreiben
-* Änderungen klein und nachvollziehbar halten
+- bestehende Architektur respektieren
+- bestehende Komponenten wiederverwenden
+- nicht ohne Grund neue Libraries hinzufügen
+- keine Features erfinden
+- keine privaten Daten öffentlich machen
+- keine Architektur ohne Grund neu schreiben
+- Änderungen klein und nachvollziehbar halten
 
 Wenn eine technische Entscheidung der Spezifikation widerspricht, soll zunächst geprüft werden, ob die Spezifikation oder die Implementierung angepasst werden muss.
 
@@ -1206,15 +1224,15 @@ Sie soll sich musikalisch anfühlen, ohne selbst Musik machen zu müssen.
 
 Die Website darf mit Konzepten arbeiten wie:
 
-* Signal
-* Stille
-* Rauschen
-* Unterbrechung
-* Wiederholung
-* Distortion
-* Leere
-* Verbindung
-* Übergang
+- Signal
+- Stille
+- Rauschen
+- Unterbrechung
+- Wiederholung
+- Distortion
+- Leere
+- Verbindung
+- Übergang
 
 Diese Konzepte dürfen visuell interpretiert werden.
 
@@ -1236,13 +1254,13 @@ Sondern eher:
 
 Die visuelle Identität soll deshalb aus einer Kombination von:
 
-* Typografie
-* Raum
-* Bewegung
-* Textur
-* Musik
-* Artwork
-* Interaktion
+- Typografie
+- Raum
+- Bewegung
+- Textur
+- Musik
+- Artwork
+- Interaktion
 
 entstehen.
 
@@ -1256,12 +1274,12 @@ Nicht aus einem einzigen Effekt.
 
 Sie soll sich wie ein Teil desselben Projekts anfühlen wie:
 
-* die Musik
-* die Lyrics
-* das Artwork
-* das Journal
-* die Videos
-* die Social-Media-Präsenz
+- die Musik
+- die Lyrics
+- das Artwork
+- das Journal
+- die Videos
+- die Social-Media-Präsenz
 
 Alles gehört zur selben Welt.
 
