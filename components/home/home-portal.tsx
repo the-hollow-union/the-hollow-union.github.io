@@ -9,12 +9,13 @@ export function HomePortal() {
       <main className="flex flex-1 flex-col" id="main-content" tabIndex={-1}>
         <section
           aria-labelledby="portal-title"
-          className="thu-portal-hero relative flex min-h-[calc(100svh-10rem)] items-center overflow-hidden border-b border-border"
+          className="thu-portal-hero thu-home-portal relative flex min-h-[calc(100svh-10rem)] items-center overflow-hidden border-b border-border"
         >
           <Container className="thu-portal-layout relative z-10 w-full">
             <div className="thu-portal-text">
-              <p className="mb-6 font-mono text-xs uppercase tracking-[0.14em] text-text-secondary">
+              <p className="thu-portal-kicker mb-6 font-mono text-xs uppercase tracking-[0.14em] text-text-secondary">
                 A world in sound
+                <span>THU / PORTAL</span>
               </p>
               <h1
                 aria-label="The Hollow Union"
@@ -38,7 +39,27 @@ export function HomePortal() {
                 </Link>
               </nav>
             </div>
-            <div className="thu-portal-image-space" aria-hidden="true" />
+            <div className="thu-portal-image-space" aria-hidden="true">
+              <div className="thu-portal-artwork">
+                <div className="thu-portal-artwork-meta">
+                  <span>THE HOLLOW UNION</span>
+                  <span>OPEN / SIGNAL</span>
+                </div>
+                <div className="thu-portal-aperture">
+                  <span className="thu-portal-orbit thu-portal-orbit--outer" />
+                  <span className="thu-portal-orbit thu-portal-orbit--inner" />
+                  <span className="thu-portal-axis thu-portal-axis--horizontal" />
+                  <span className="thu-portal-axis thu-portal-axis--vertical" />
+                  <span className="thu-portal-rift" />
+                  <span className="thu-portal-core" />
+                </div>
+                <div className="thu-portal-artwork-caption">
+                  <span>ISOLATION</span>
+                  <span className="thu-portal-connection" />
+                  <span>CONNECTION</span>
+                </div>
+              </div>
+            </div>
           </Container>
         </section>
 
@@ -48,8 +69,8 @@ export function HomePortal() {
           data-portal-step="1"
           id="current-release"
         >
-          <Container className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
-            <div>
+          <Container className="thu-home-section-layout grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
+            <div className="thu-home-section-copy">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-text-secondary">
                 Current / Relevant Release
               </p>
@@ -71,8 +92,8 @@ export function HomePortal() {
           className="thu-home-section border-b border-border py-16 sm:py-20"
           data-portal-step="2"
         >
-          <Container className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
-            <div>
+          <Container className="thu-home-section-layout grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
+            <div className="thu-home-section-copy">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-text-secondary">
                 Start here / Featured music
               </p>
@@ -94,8 +115,8 @@ export function HomePortal() {
           className="thu-home-section border-b border-border py-16 sm:py-20"
           data-portal-step="3"
         >
-          <Container className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
-            <div>
+          <Container className="thu-home-section-layout grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
+            <div className="thu-home-section-copy">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-text-secondary">
                 Latest Transmission
               </p>
@@ -117,7 +138,7 @@ export function HomePortal() {
           className="thu-home-section py-10 sm:py-14"
           data-portal-step="4"
         >
-          <Container className="flex flex-wrap items-center justify-end gap-6">
+          <Container className="thu-home-explore flex flex-wrap items-center justify-end gap-6">
             <nav
               aria-label="Continue exploring"
               className="flex flex-wrap gap-x-6 gap-y-3"

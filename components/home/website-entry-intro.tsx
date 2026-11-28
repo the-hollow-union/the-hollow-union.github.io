@@ -28,12 +28,12 @@ const stageDurations = {
     reveal: 760,
   },
   reduced: {
-    logo: 180,
-    signal: 140,
-    wordmark: 220,
-    seal: 100,
-    crack: 60,
-    reveal: 180,
+    logo: 500,
+    signal: 220,
+    wordmark: 520,
+    seal: 260,
+    crack: 120,
+    reveal: 280,
   },
 } as const;
 

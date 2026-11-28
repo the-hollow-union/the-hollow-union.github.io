@@ -17,10 +17,42 @@ export type RouteEntryIntent = {
   expiresAt: number;
 };
 
+type PageTransition = {
+  id: number;
+  destinationPath: string;
+  label: string;
+  stage: "signal" | "seal" | "crack" | "reveal" | "reduced" | "reduced-exit";
+};
+
 type RouteEntryIntentContextValue = {
   intent: RouteEntryIntent | null;
   consume: (id: number) => void;
 };
+
+const routeLabels: Record<string, string> = {
+  "/": "Home",
+  "/music": "Music",
+  "/albums": "The Vault",
+  "/journal": "Journal",
+  "/about": "About",
+  "/media": "Media",
+  "/contact": "Contact",
+  "/imprint": "Imprint",
+  "/privacy": "Privacy",
+};
+
+function getRouteLabel(pathname: string) {
+  return (
+    routeLabels[pathname] ??
+    pathname
+      .split("/")
+      .filter(Boolean)
+      .at(-1)
+      ?.replace(/-/g, " ")
+      .replace(/\b\w/g, (letter) => letter.toUpperCase()) ??
+    "The Hollow Union"
+  );
+}
 
 export const RouteEntryIntentContext =
   createContext<RouteEntryIntentContextValue | null>(null);
@@ -30,6 +62,9 @@ export function RouteTransition({ children }: { children: ReactNode }) {
   const currentPath = useRef(pathname);
   const nextIntentId = useRef(0);
   const [entryIntent, setEntryIntent] = useState<RouteEntryIntent | null>(null);
+  const [pageTransition, setPageTransition] = useState<PageTransition | null>(
+    null,
+  );
 
   useLayoutEffect(() => {
     const previousPath = currentPath.current;
@@ -54,6 +89,94 @@ export function RouteTransition({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(timeout);
   }, [entryIntent]);
 
+  useEffect(() => {
+    if (!pageTransition) return;
+
+    if (pageTransition.stage === "reduced") {
+      if (pathname === pageTransition.destinationPath) {
+        const timeout = window.setTimeout(
+          () =>
+            setPageTransition((current) =>
+              current?.id === pageTransition.id
+                ? { ...current, stage: "reduced-exit" }
+                : current,
+            ),
+          360,
+        );
+        return () => window.clearTimeout(timeout);
+      }
+
+      const timeout = window.setTimeout(
+        () =>
+          setPageTransition((current) =>
+            current?.id === pageTransition.id ? null : current,
+          ),
+        5000,
+      );
+      return () => window.clearTimeout(timeout);
+    }
+
+    if (pageTransition.stage === "reduced-exit") {
+      const timeout = window.setTimeout(
+        () =>
+          setPageTransition((current) =>
+            current?.id === pageTransition.id ? null : current,
+          ),
+        220,
+      );
+      return () => window.clearTimeout(timeout);
+    }
+
+    if (
+      pageTransition.stage === "crack" &&
+      pathname === pageTransition.destinationPath
+    ) {
+      const timeout = window.setTimeout(
+        () =>
+          setPageTransition((current) =>
+            current?.id === pageTransition.id
+              ? { ...current, stage: "reveal" }
+              : current,
+          ),
+        320,
+      );
+      return () => window.clearTimeout(timeout);
+    }
+
+    const nextStage = {
+      signal: "seal",
+      seal: "crack",
+      reveal: null,
+      crack: null,
+    } as const;
+    const next = nextStage[pageTransition.stage];
+    if (!next) {
+      if (pageTransition.stage === "reveal") {
+        const timeout = window.setTimeout(
+          () =>
+            setPageTransition((current) =>
+              current?.id === pageTransition.id ? null : current,
+            ),
+          760,
+        );
+        return () => window.clearTimeout(timeout);
+      }
+      return;
+    }
+
+    const duration = pageTransition.stage === "signal" ? 480 : 520;
+    const timeout = window.setTimeout(
+      () =>
+        setPageTransition((current) =>
+          current?.id === pageTransition.id
+            ? { ...current, stage: next }
+            : current,
+        ),
+      duration,
+    );
+    return () => window.clearTimeout(timeout);
+  }, [pageTransition, pathname]);
+
   function consumeEntryIntent(id: number) {
     setEntryIntent((current) => (current?.id === id ? null : current));
   }
@@ -69,61 +192,20 @@ export function RouteTransition({ children }: { children: ReactNode }) {
             }
           : null;
 
-      flushSync(() => setEntryIntent(intent));
-    }
+      const shouldAnimate = !window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      const transition = {
+        id: ++nextIntentId.current,
+        destinationPath,
+        label: getRouteLabel(destinationPath),
+        stage: shouldAnimate ? ("signal" as const) : ("reduced" as const),
+      };
 
-    function preserveOutgoingPage() {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      const currentPage =
-        document.querySelector<HTMLElement>(".thu-route-content");
-      if (!currentPage) return;
-
-      document.querySelectorAll("[data-route-snapshot]").forEach((snapshot) => {
-        snapshot.remove();
+      flushSync(() => {
+        setEntryIntent(intent);
+        setPageTransition(transition);
       });
-
-      const bounds = currentPage.getBoundingClientRect();
-      const snapshot = currentPage.cloneNode(true) as HTMLElement;
-      snapshot.classList.remove("thu-route-content");
-      snapshot.dataset.routeSnapshot = "";
-      snapshot.setAttribute("aria-hidden", "true");
-      snapshot.inert = true;
-      snapshot.removeAttribute("id");
-      snapshot.querySelectorAll("[id]").forEach((element) => {
-        element.removeAttribute("id");
-      });
-      Object.assign(snapshot.style, {
-        position: "fixed",
-        top: `${bounds.top}px`,
-        left: `${bounds.left}px`,
-        width: `${bounds.width}px`,
-        height: `${bounds.height}px`,
-        margin: "0",
-        zIndex: "40",
-        pointerEvents: "none",
-      });
-
-      document.body.appendChild(snapshot);
-      const animation = snapshot.animate(
-        [
-          { filter: "blur(0)", opacity: 1, transform: "translateX(0)" },
-          {
-            filter: "blur(1px)",
-            opacity: 0.08,
-            transform: "translateX(-12px)",
-          },
-        ],
-        {
-          duration: 180,
-          easing: "cubic-bezier(0.4, 0, 1, 1)",
-          fill: "forwards",
-        },
-      );
-      void animation.finished.then(
-        () => snapshot.remove(),
-        () => snapshot.remove(),
-      );
     }
 
     function handleInternalLink(event: MouseEvent) {
@@ -160,12 +242,10 @@ export function RouteTransition({ children }: { children: ReactNode }) {
       }
 
       recordDestination(destination.pathname);
-      preserveOutgoingPage();
     }
 
     function handleHistoryNavigation() {
       recordDestination(window.location.pathname);
-      preserveOutgoingPage();
     }
 
     document.addEventListener("click", handleInternalLink, true);
@@ -188,6 +268,19 @@ export function RouteTransition({ children }: { children: ReactNode }) {
       >
         {children}
       </div>
+      {pageTransition && (
+        <div
+          aria-hidden="true"
+          className="thu-route-transition"
+          data-stage={pageTransition.stage}
+        >
+          <span className="thu-route-shutter thu-route-shutter--top" />
+          <span className="thu-route-shutter thu-route-shutter--bottom" />
+          <span className="thu-route-signal-line" />
+          <span className="thu-route-crack" />
+          <span className="thu-route-title">{pageTransition.label}</span>
+        </div>
+      )}
     </RouteEntryIntentContext.Provider>
   );
 }
